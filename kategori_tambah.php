@@ -8,7 +8,7 @@
                     if (isset($_POST['submit'])) {
                         $kategori = strtolower($_POST['kategori']);
                         
-                        // PERBAIKAN: Gunakan variabel $kategori, bukan string 'kategori'
+                        // CEK DUPLIKAT DATA
                         $cek = mysqli_query($koneksi, "SELECT * FROM kategori WHERE LOWER(kategori)='$kategori'");
                         $check = mysqli_num_rows($cek);
                         

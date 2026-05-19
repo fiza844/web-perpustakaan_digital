@@ -46,27 +46,21 @@ include 'koneksi.php';
                                         <h1 class="h4 text-gray-900 mb-4">Welcome Back!</h1>
                                     </div>
                                     
-                                    <?php
-                                    if(isset($_POST['login'])) {
-                                        $username = $_POST['username'];
-                                        $password = md5($_POST['password']);
+                        <?php
+                            if (isset($_POST['login'])) {
+                                $u = $_POST['username'];
+                                $p = md5($_POST['password']);
 
-                                        $data = mysqli_query($koneksi, "SELECT * FROM user 
-                                        WHERE username='$username' AND password='$password'");
-
-                                        $cek = mysqli_num_rows($data);
-
-                                        if($cek > 0) {
-                                           $_SESSION['user'] = mysqli_fetch_array($data);
-                                           echo "<script>alert('Login Berhasil');
-                                           window.location.href='index.php';</script>";
-                                        } else {
-                                            echo "<script>alert('Login Gagal: Cek username dan password anda!')</script>";
-                                        }
-
-                                       
-                                    }
-                                     ?>
+                                $q = mysqli_query($koneksi, "SELECT * FROM user WHERE username='$u' AND password='$p'");
+    
+                                if (mysqli_num_rows($q) > 0) {
+                                 $_SESSION['user'] = mysqli_fetch_assoc($q);
+                                echo "<script>alert('login Anda Berhasil'); location.href='index.php';</script>";
+                             } else {
+                                echo "<script>alert('Username Dan Password Anda Salah!'); history.go(-1);</script>";
+                                }
+                        }
+                        ?>
                                     <form method="POST" class="user">
                                         <div class="form-group">
                                             <input type="text" name="username" class="form-control form-control-user"

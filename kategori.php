@@ -16,9 +16,8 @@
                 </tr>
             </thead>
             <tbody>
+
                 <?php
-
-
                 $no = 1;
                 $query = mysqli_query($koneksi, "SELECT * FROM kategori");
                 while ($data = mysqli_fetch_array($query)) {
@@ -27,7 +26,7 @@
                     <td><?= $no++; ?></td>
                     <td><?= $data['kategori']; ?></td>
                     <td>
-                        <a href="?page=kategori_edit&id=<?= $data['id_kategori']; ?>" class="btn btn-sm btn-info">Edit</a>
+                        <a href="?page=kategori_edit&id=<?= $data['id_kategori']; ?>" class="btn btn-sm btn-info"><i class="fa-solid fa-pen-to-square"></i></a>
                         <a href="?page=kategori_hapus&id=<?= $data['id_kategori']; ?>" class="btn btn-sm btn-danger"><i class="fa-solid fa-trash"></i></a>
                     </td>
                 </tr>
@@ -36,3 +35,4 @@
         </table>
     </div>
 </div>
+
